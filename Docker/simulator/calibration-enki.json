@@ -1,0 +1,54 @@
+{
+  "animation": [
+    {
+      "at": 0,
+      "ears": {
+        "right": 0,
+        "left": 0
+      }
+    },
+    {
+      "at": 3,
+      "ears": {
+        "right": 45,
+        "left": 90
+      }
+    },
+    {
+      "at": 7,
+      "ears": {
+        "right": 0,
+        "left": 0
+      }
+    },
+    {
+      "at": 11,
+      "ears": {
+        "right": 45,
+        "left": 90
+      }
+    },
+    {
+      "at": 15,
+      "ears": {
+        "right": 0,
+        "left": 0
+      }
+    },
+    {
+      "at": 19,
+      "ears": {
+        "right": 45,
+        "left": 90
+      }
+    },
+    {
+      "at": 23,
+      "ears": {
+        "right": 0,
+        "left": 0
+      }
+    }
+  ],
+  "duration": 26
+}

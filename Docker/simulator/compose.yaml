@@ -1,0 +1,42 @@
+services:
+  db:
+    image: postgres:17-alpine
+    platform: linux/arm64
+    environment:
+      POSTGRES_USER: pynab
+      POSTGRES_PASSWORD: local-only
+      POSTGRES_DB: pynab
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "pynab", "-d", "pynab"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+      - pg-socket:/var/run/postgresql
+
+  pynab:
+    build: .
+    platform: linux/arm64
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DAEMONS: ""
+      NABD_HOST: "0.0.0.0"
+      NABD_PORT_NUMBER: "10543"
+      TZ: Europe/Paris
+    ports:
+      - "127.0.0.1:${ASCII_HOST_PORT:-10544}:10544"
+      - "127.0.0.1:${WEB_HOST_PORT:-18000}:8000"
+    volumes:
+      - ./sources/pynab:/opt/pynab
+      - ./sources/enki/native/native_adapter.py:/lab/native_adapter.py:ro
+      - ./qualification.py:/lab/qualification.py:ro
+      - pg-socket:/var/run/postgresql
+    tmpfs:
+      - /opt/enki-adapter:mode=0700
+
+volumes:
+  pg-data:
+  pg-socket:
